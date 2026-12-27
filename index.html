@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Free Online Browser Tools</title>
+<meta name="description" content="Fast client-side browser tools for security, text formatting, productivity, web development, and daily calculations.">
+<style>
+:root{--bg:#0f172a;--card:#1e293b;--acc:#38bdf8;--txt:#f8fafc;--mut:#94a3b8;--brd:#334155}
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
+body{background:var(--bg);color:var(--txt);line-height:1.5}
+header{background:linear-gradient(135deg,#0f172a,#1e1b4b);padding:1.5rem 1rem;text-align:center;border-bottom:1px solid var(--brd)}
+header h1{font-size:1.75rem;color:var(--acc)}
+header p{color:var(--mut);max-width:600px;margin:.4rem auto .8rem;font-size:.9rem}
+#q{width:100%;max-width:480px;padding:.75rem 1rem;border-radius:99px;border:1px solid var(--brd);background:var(--card);color:var(--txt);outline:none}
+.ad{max-width:900px;margin:1rem auto;padding:.7rem;background:#162032;border:1px dashed var(--brd);border-radius:8px;text-align:center;color:var(--mut);font-size:.8rem}
+.wrap{max-width:1150px;margin:1rem auto;padding:0 1rem}
+.tabs{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center;margin-bottom:1.2rem}
+.tab{background:var(--card);color:var(--mut);border:1px solid var(--brd);padding:.4rem .9rem;border-radius:99px;cursor:pointer;font-size:.8rem}
+.tab.on,.tab:hover{background:var(--acc);color:#0f172a;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.9rem}
+.card{background:var(--card);border:1px solid var(--brd);border-radius:10px;padding:1rem;cursor:pointer;transition:.15s}
+.card:hover{border-color:var(--acc);transform:translateY(-2px)}
+.cat{font-size:.7rem;color:var(--acc);font-weight:700;text-transform:uppercase;margin-bottom:.3rem}
+.card h3{font-size:1rem;margin-bottom:.3rem}
+.card p{font-size:.82rem;color:var(--mut)}
+.modal{display:none;position:fixed;inset:0;background:rgba(2,6,23,.85);z-index:99;align-items:center;justify-content:center;padding:1rem}
+.modal.open{display:flex}
+.box{background:var(--card);border:1px solid var(--brd);border-radius:14px;width:100%;max-width:600px;max-height:88vh;overflow-y:auto;padding:1.3rem;position:relative}
+.cls{position:absolute;top:.8rem;right:.8rem;background:var(--brd);color:var(--txt);border:none;width:30px;height:30px;border-radius:50%;cursor:pointer}
+label{display:block;font-size:.82rem;color:var(--mut);margin:.7rem 0 .25rem}
+input,textarea{width:100%;padding:.65rem;border-radius:7px;border:1px solid var(--brd);background:var(--bg);color:var(--txt);font-size:.9rem}
+textarea{min-height:95px}
+.btn{margin-top:.8rem;background:var(--acc);color:#0f172a;border:none;padding:.65rem 1.2rem;border-radius:7px;font-weight:700;cursor:pointer;font-size:.88rem}
+.btn.sec{background:var(--brd);color:var(--txt);margin-left:.4rem}
+.out{margin-top:.8rem;padding:.85rem;background:var(--bg);border:1px solid var(--brd);border-radius:7px;word-break:break-word;white-space:pre-wrap;font-family:monospace;font-size:.85rem;min-height:45px}
+footer{text-align:center;padding:1.5rem;color:var(--mut);font-size:.8rem;border-top:1px solid var(--brd);margin-top:2rem}
+</style>
+</head>
+<body>
+<header>
+  <h1>Online Web Utilities</h1>
+  <p>Fast, private browser utilities solving daily security, text, developer, productivity, and math tasks.</p>
+  <input id="q" placeholder="Search tools (Password, JSON, Sleep, UTM, Regex)...">
+</header>
+<div class="ad"><!-- PASTE TOP AD CODE HERE -->Ad Banner Slot (Top)</div>
+<div class="wrap">
+  <div class="tabs" id="tabs">
+    <button class="tab on" data-c="All">All</button>
+    <button class="tab" data-c="Security">Security</button>
+    <button class="tab" data-c="Text">Text</button>
+    <button class="tab" data-c="Productivity">Productivity</button>
+    <button class="tab" data-c="Dev">Web &amp; Dev</button>
+    <button class="tab" data-c="Math">Smart Math</button>
+  </div>
+  <div class="grid" id="grid"></div>
+</div>
+<div class="ad"><!-- PASTE BOTTOM AD CODE HERE -->Ad Banner Slot (Bottom)</div>
+<div class="modal" id="mod">
+  <div class="box">
+    <button class="cls" onclick="closeM()">&times;</button>
+    <h2 id="mT" style="color:var(--acc)"></h2>
+    <p id="mD" style="color:var(--mut);font-size:.85rem;margin-bottom:.8rem"></p>
+    <div id="mB"></div>
+    <div class="ad" style="margin-top:1rem"><!-- PASTE IN-TOOL AD CODE HERE -->Sponsored Slot</div>
+  </div>
+</div>
+<footer>100% Client-Side Processing — All calculations run locally inside your browser.</footer>
+<script>
+const T=[
+{i:1,c:"Security",n:"Password & Entropy Generator",d:"Create strong passwords with entropy bit calculation.",h:`<label>Length: <span id="v1">18</span></label><input type="range" id="i1" min="8" max="64" value="18" oninput="v1.innerText=this.value"><button class="btn" onclick="f1()">Generate</button><button class="btn sec" onclick="cp()">Copy</button><div class="out" id="o"></div>`},
+{i:2,c:"Security",n:"Sensitive PII Data Redactor",d:"Mask emails, phone numbers, and IPs in logs automatically.",h:`<label>Paste Text:</label><textarea id="i1" placeholder="Email user@mail.com or IP 192.168.1.1"></textarea><button class="btn" onclick="f2()">Redact Data</button><button class="btn sec" onclick="cp()">Copy</button><div class="out" id="o"></div>`},
+{i:3,c:"Security",n:"SHA-256 Hash Generator",d:"Generate cryptographic SHA-256 hashes locally.",h:`<label>Input Text:</label><textarea id="i1"></textarea><button class="btn" onclick="f3()">Compute SHA-256</button><button class="btn sec" onclick="cp()">Copy</button><div class="out" id="o"></div>`},
+{i:4,c:"Security",n:"Token Payload Inspector",d:"Decode base64 JSON web tokens safely offline.",h:`<label>Paste Token:</label><textarea id="i1"></textarea><button class="btn" onclick="f4()">Decode</button><div class="out" id="o"></div>`},
+{i:5,c:"Security",n:"Wireless QR Payload Builder",d:"Build instant wireless network connection string.",h:`<label>Network Name:</label><input id="i1"><label>Password:</label><input id="i2"><button class="btn" onclick="f5()">Build</button><div class="out" id="o"></div>`},
+{i:6,c:"Security",n:"Tracking URL Cleaner",d:"Strip tracking parameters from long web links.",h:`<label>Dirty URL:</label><input id="i1" placeholder="https://example.com"><button class="btn" onclick="f6()">Clean URL</button><button class="btn sec" onclick="cp()">Copy</button><div class="out" id="o"></div>`},
+{i:7,c:"Text",n:"Duplicate Line & Email Extractor",d:"Remove duplicate lines or extract unique emails.",h:`<label>Raw List:</label><textarea id="i1"></textarea><button class="btn" onclick="f7(0)">Unique Lines</button><button class="btn sec" onclick="f7(1)">Extract Emails</button><div class="out" id="o"></div>`},
+{i:8,c:"Text",n:"Readability & Speech Timer",d:"Count words, characters, reading & speaking minutes.",h:`<label>Article / Script:</label><textarea id="i1"></textarea><button class="btn" onclick="f8()">Analyze</button><div class="out" id="o"></div>`},
+{i:9,c:"Text",n:"Smart Case & Slug Converter",d:"Convert text to URL slug, snake_case, and uppercase.",h:`<label>Text:</label><input id="i1"><button class="btn" onclick="f9()">Convert</button><div class="out" id="o"></div>`},
+{i:10,c:"Text",n:"Hidden Unicode Cleaner",d:"Strip invisible zero-width spaces from copied text.",h:`<label>Paste Text:</label><textarea id="i1"></textarea><button class="btn" onclick="f10()">Sanitize</button><button class="btn sec" onclick="cp()">Copy</button><div class="out" id="o"></div>`},
+{i:11,c:"Text",n:"List Comparator (A vs B)",d:"Find unique differences between two lists.",h:`<label>List A:</label><textarea id="i1"></textarea><label>List B:</label><textarea id="i2"></textarea><button class="btn" onclick="f11()">Compare</button><div class="out" id="o"></div>`},
+{i:12,c:"Text",n:"Keyword Density Analyzer",d:"Find top repeated words and density percentages.",h:`<label>Content:</label><textarea id="i1"></textarea><button class="btn" onclick="f12()">Analyze</button><div class="out" id="o"></div>`},
+{i:13,c:"Productivity",n:"Sleep Cycle Wake Optimizer",d:"Calculate ideal bedtimes based on 90-min sleep cycles.",h:`<label>Wake-Up Time (HH:MM):</label><input id="i1" value="07:00"><button class="btn" onclick="f13()">Calculate</button><div class="out" id="o"></div>`},
+{i:14,c:"Productivity",n:"Focus & Break Session Timer",d:"25-minute focus and 5-minute break countdown timer.",h:`<button class="btn" onclick="f14(25)">25m Focus</button><button class="btn sec" onclick="f14(5)">5m Break</button><div class="out" id="o" style="font-size:1.4rem;text-align:center">25:00</div>`},
+{i:15,c:"Productivity",n:"Weighted Decision Matrix",d:"Score two options objectively using weights.",h:`<label>Option A (Score,Weight):</label><input id="i1" value="8,5"><label>Option B (Score,Weight):</label><input id="i2" value="9,3"><button class="btn" onclick="f15()">Compare</button><div class="out" id="o"></div>`},
+{i:16,c:"Productivity",n:"20-Second Eye Rest Timer",d:"20-second screen break countdown for eye comfort.",h:`<button class="btn" onclick="f16()">Start 20s Rest</button><div class="out" id="o">Ready...</div>`},
+{i:17,c:"Productivity",n:"Exact Age in Days & Hours",d:"Calculate total days and hours lived since birth.",h:`<label>Birth Date:</label><input type="date" id="i1" value="1995-01-01"><button class="btn" onclick="f17()">Calculate</button><div class="out" id="o"></div>`},
+{i:18,c:"Productivity",n:"World Timezone Converter",d:"Check UTC, New York, London, and Tokyo clocks.",h:`<button class="btn" onclick="f18()">Show Clocks</button><div class="out" id="o"></div>`},
+{i:19,c:"Dev",n:"JSON Formatter & Minifier",d:"Beautify or compress JSON payloads instantly.",h:`<label>JSON:</label><textarea id="i1" placeholder='{"ok":true}'></textarea><button class="btn" onclick="f19(2)">Format</button><button class="btn sec" onclick="f19(0)">Minify</button><div class="out" id="o"></div>`},
+{i:20,c:"Dev",n:"Base64 Encoder & Decoder",d:"Encode or decode Base64 strings safely.",h:`<label>Input:</label><textarea id="i1"></textarea><button class="btn" onclick="f20(1)">Encode</button><button class="btn sec" onclick="f20(0)">Decode</button><div class="out" id="o"></div>`},
+{i:21,c:"Dev",n:"Live Regex Pattern Tester",d:"Test regular expressions against sample text.",h:`<label>Pattern:</label><input id="i1" value="\\b\\w{5}\\b"><label>Text:</label><textarea id="i2">Hello smart world tools</textarea><button class="btn" onclick="f21()">Test</button><div class="out" id="o"></div>`},
+{i:22,c:"Dev",n:"CSS Blur Card Generator",d:"Generate frosted-glass CSS code snippets.",h:`<label>Blur (px):</label><input type="number" id="i1" value="12"><button class="btn" onclick="f22()">Generate CSS</button><button class="btn sec" onclick="cp()">Copy</button><div class="out" id="o"></div>`},
+{i:23,c:"Dev",n:"Unix Timestamp Converter",d:"Convert Epoch seconds to UTC & Local dates.",h:`<label>Timestamp:</label><input type="number" id="i1" value="${Math.floor(Date.now()/1000)}"><button class="btn" onclick="f23()">Convert</button><div class="out" id="o"></div>`},
+{i:24,c:"Dev",n:"HEX to RGB & Contrast Check",d:"Convert HEX colors and find best text contrast.",h:`<label>HEX:</label><input type="text" id="i1" value="#38bdf8"><button class="btn" onclick="f24()">Check</button><div class="out" id="o"></div>`},
+{i:25,c:"Math",n:"Freelance Hourly Rate Calc",d:"Find your minimum hourly rate from annual goals.",h:`<label>Annual Goal ($):</label><input type="number" id="i1" value="50000"><label>Billable Hrs/Week:</label><input type="number" id="i2" value="25"><button class="btn" onclick="f25()">Calculate</button><div class="out" id="o"></div>`},
+{i:26,c:"Math",n:"Subscription Drain Auditor",d:"Calculate 1, 5, and 10-year cost of subscriptions.",h:`<label>Monthly Cost ($):</label><input type="number" id="i1" value="15"><button class="btn" onclick="f26()">Audit</button><div class="out" id="o"></div>`},
+{i:27,c:"Math",n:"Product Profit Margin Calc",d:"Compute net profit and profit margin percentage.",h:`<label>Sale Price ($):</label><input type="number" id="i1" value="49"><label>Cost ($):</label><input type="number" id="i2" value="12"><button class="btn" onclick="f27()">Calculate</button><div class="out" id="o"></div>`},
+{i:28,c:"Math",n:"Compound Growth Simulator",d:"Project savings growth at 8% annual return.",h:`<label>Initial ($):</label><input type="number" id="i1" value="1000"><label>Monthly ($):</label><input type="number" id="i2" value="200"><label>Years:</label><input type="number" id="i3" value="10"><button class="btn" onclick="f28()">Simulate</button><div class="out" id="o"></div>`},
+{i:29,c:"Math",n:"UTM Campaign URL Builder",d:"Build clean tracking URLs for marketing.",h:`<label>URL:</label><input id="i1" value="https://example.com"><label>Source:</label><input id="i2" value="social"><label>Campaign:</label><input id="i3" value="promo"><button class="btn" onclick="f29()">Build URL</button><button class="btn sec" onclick="cp()">Copy</button><div class="out" id="o"></div>`},
+{i:30,c:"Math",n:"Aspect Ratio Scaler",d:"Calculate proportional pixel dimensions.",h:`<label>Orig Width:</label><input type="number" id="i1" value="1920"><label>Orig Height:</label><input type="number" id="i2" value="1080"><label>New Width:</label><input type="number" id="i3" value="1280"><button class="btn" onclick="f30()">Scale</button><div class="out" id="o"></div>`}
+];
+let tm;const g=document.getElementById('grid');
+function draw(c='All',s=''){g.innerHTML='';T.filter(x=>(c=='All'||x.c==c)&&(x.n.toLowerCase().includes(s)||x.d.toLowerCase().includes(s))).forEach(x=>{let d=document.createElement('div');d.className='card';d.innerHTML=`<div class="cat">#${x.i} &bull; ${x.c}</div><h3>${x.n}</h3><p>${x.d}</p>`;d.onclick=()=>{clearInterval(tm);mT.innerText=x.n;mD.innerText=x.d;mB.innerHTML=x.h;mod.classList.add('open')};g.appendChild(d)})}
+draw();
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));b.classList.add('on');draw(b.dataset.c,q.value.toLowerCase())});
+q.oninput=()=>draw(document.querySelector('.tab.on').dataset.c,q.value.toLowerCase());
+function closeM(){clearInterval(tm);mod.classList.remove('open')}
+function out(s){document.getElementById('o').innerText=s}
+function cp(){navigator.clipboard.writeText(document.getElementById('o').innerText);alert('Copied!')}
+function f1(){let l=+i1.value,ch="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%^&*",a=new Uint32Array(l),p="";crypto.getRandomValues(a);a.forEach(n=>p+=ch[n%ch.length]);out(`Password: ${p}\nEntropy: ~${Math.round(l*6.5)} bits`)}
+function f2(){out(i1.value.replace(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g,"[EMAIL]").replace(/(\+?\d[\d\s\-().]{7,}\d)/g,"[PHONE]").replace(/\b\d{1,3}(\.\d{1,3}){3}\b/g,"[IP]"))}
+async function f3(){let b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(i1.value));out(Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,'0')).join(''))}
+function f4(){try{out(JSON.stringify(JSON.parse(atob(i1.value.trim().split('.')[1])),null,2))}catch{out("Invalid Token")}}
+function f5(){let s=`WIFI:T:WPA;S:${i1.value};P:${i2.value};;`;out(`Connection String:\n${s}`)}
+function f6(){try{let u=new URL(i1.value.trim());['utm_source','utm_medium','utm_campaign','fbclid','gclid'].forEach(p=>u.searchParams.delete(p));out(u.toString())}catch{out("Invalid URL")}}
+function f7(m){let v=i1.value;out(m?(v.match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g)||[]).join('\n')||"None":[...new Set(v.split('\n').map(x=>x.trim()).filter(Boolean))].join('\n'))}
+function f8(){let t=i1.value.trim(),w=t?t.split(/\s+/).length:0;out(`Words: ${w} | Chars: ${t.length}\nRead Time: ~${Math.ceil(w/225)}m | Speak: ~${Math.ceil(w/135)}m`)}
+function f9(){let t=i1.value.trim(),s=t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');out(`Slug: ${s}\nSnake: ${s.replace(/-/g,'_')}\nUPPER: ${t.toUpperCase()}`)}
+function f10(){let r=i1.value,c=r.replace(/[\u200B-\u200D\uFEFF]/g,'');out(`Cleaned (${r.length-c.length} hidden chars removed):\n${c}`)}
+function f11(){let a=new Set(i1.value.split('\n').map(x=>x.trim()).filter(Boolean)),b=new Set(i2.value.split('\n').map(x=>x.trim()).filter(Boolean));out(`Only in A: ${[...a].filter(x=>!b.has(x)).join(', ')}\nOnly in B: ${[...b].filter(x=>!a.has(x)).join(', ')}`)}
+function f12(){let w=i1.value.toLowerCase().match(/\b[a-z]{3,}\b/g)||[],m={};w.forEach(x=>m[x]=(m[x]||0)+1);out(Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,8).map(([k,v])=>`${k}: ${v} (${((v/w.length)*100).toFixed(1)}%)`).join('\n'))}
+function f13(){let [h,m]=i1.value.split(':').map(Number),b=new Date();b.setHours(h,m,0);out([6,5,4].map(c=>{let d=new Date(b-(c*90+15)*6e4);return`${c} Cycles (${c*1.5}h): ${d.toTimeString().slice(0,5)}`}).join('\n'))}
+function f14(m){clearInterval(tm);let s=m*60;tm=setInterval(()=>{s--;out(`${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`);if(s<=0){clearInterval(tm);out("Done!")}},1000)}
+function f15(){let [a,b]=i1.value.split(',').map(Number),[c,d]=i2.value.split(',').map(Number),x=a*b,y=c*d;out(`Option A: ${x} | Option B: ${y}\nWinner: ${x>y?'Option A':y>x?'Option B':'Tie'}`)}
+function f16(){clearInterval(tm);let s=20;tm=setInterval(()=>{out(`Look away: ${s}s`);s--;if(s<0){clearInterval(tm);out("Done!")}},1000)}
+function f17(){let d=Math.floor((new Date()-new Date(i1.value))/864e5);out(`Days Lived: ${d.toLocaleString()}\nHours: ${(d*24).toLocaleString()}`)}
+function f18(){let n=new Date();out(['UTC','America/New_York','Europe/London','Asia/Tokyo'].map(z=>`${z}: ${n.toLocaleTimeString('en-US',{timeZone:z})}`).join('\n'))}
+function f19(p){try{out(JSON.stringify(JSON.parse(i1.value),null,p))}catch(e){out("Invalid JSON")}}
+function f20(e){try{out(e?btoa(unescape(encodeURIComponent(i1.value))):decodeURIComponent(escape(atob(i1.value))))}catch{out("Error")}}
+function f21(){try{let m=i2.value.match(new RegExp(i1.value,'g'))||[];out(`Matches (${m.length}): ${m.join(', ')}`)}catch{out("Invalid Regex")}}
+function f22(){out(`background:rgba(255,255,255,0.1);\nbackdrop-filter:blur(${i1.value}px);\nborder:1px solid rgba(255,255,255,0.2);`)}
+function f23(){let d=new Date(+i1.value*1000);out(`UTC: ${d.toUTCString()}\nLocal: ${d.toString()}`)}
+function f24(){let h=i1.value.replace('#',''),r=parseInt(h.slice(0,2),16),g=parseInt(h.slice(2,4),16),b=parseInt(h.slice(4,6),16),l=(.299*r+.587*g+.114*b)/255;out(`RGB(${r},${g},${b})\nText Color: ${l>.5?'Black (#000)':'White (#FFF)'}`)}
+function f25(){out(`Min Rate: $${(+i1.value/(+i2.value*48)).toFixed(2)}/hr`)}
+function f26(){let m=+i1.value;out(`1 Yr: $${(m*12).toFixed(2)} | 5 Yrs: $${(m*60).toFixed(2)} | 10 Yrs: $${(m*120).toFixed(2)}`)}
+function f27(){let s=+i1.value,c=+i2.value;out(`Profit: $${(s-c).toFixed(2)} | Margin: ${(((s-c)/s)*100).toFixed(1)}%`)}
+function f28(){let b=+i1.value,a=+i2.value,y=+i3.value;for(let k=0;k<y*12;k++)b=(b+a)*(1+.08/12);out(`Balance (${y} yrs @ 8%): $${b.toFixed(2)}`)}
+function f29(){let u=new URL(i1.value);u.searchParams.set('utm_source',i2.value);u.searchParams.set('utm_campaign',i3.value);out(u.toString())}
+function f30(){out(`New Size: ${i3.value} x ${Math.round((+i2.value/+i1.value)*+i3.value)} px`)}
+</script>
+</body>
+</html>
